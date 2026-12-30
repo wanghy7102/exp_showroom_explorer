@@ -852,14 +852,14 @@ def main():
         ("dining_chair", lambda: build_dining_chair(get_palette())),
         ("bar_stool", lambda: build_bar_stool(get_palette())),
         ("pendant_lamp", lambda: build_pendant_lamp(get_palette())),
-        ("potted_plant", lambda: build_potted_plant(get_palette())),
-        ("outdoor_tree", lambda: build_outdoor_tree(get_palette())),
-        ("modern_ev", lambda: build_modern_ev(get_palette())),
     ]
     for label, fn in builders:
         reset_scene()
         fn()
-    print(f"=== Blender 5.3 build complete: {len(builders)} assets ===")
+    # Run sculpted car, botanical leaf plants/trees & furniture suite
+    import build_blender_rework
+    build_blender_rework.main()
+    print(f"=== Blender 5.3 build complete: {len(builders)} base + reworked suite ===")
 
 
 def _build_bed_fresh(name, w, l, mat_key):

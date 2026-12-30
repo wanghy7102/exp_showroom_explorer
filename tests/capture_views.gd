@@ -78,6 +78,16 @@ func _run() -> void:
 	await _snap(cam, "13_closeup_shared_bath.png", Vector3(2.95, 4.68, 5.85), Vector3(1.15, 3.85, 5.05))
 	# 14. Close-up: Mudroom Washer & Dryer
 	await _snap(cam, "14_closeup_laundry.png", Vector3(2.15, 1.38, 5.20), Vector3(0.55, 0.58, 5.18))
+	# 15. Close-up: Sculpted EV Car Front 3/4 in Garage
+	await _snap(cam, "15_closeup_car_front.png", Vector3(4.15, 1.28, 12.35), Vector3(1.75, 0.65, 9.95))
+	# 16. Close-up: Sculpted EV Car Rear 3/4 in Garage
+	await _snap(cam, "16_closeup_car_rear.png", Vector3(4.05, 1.28, 7.35), Vector3(1.75, 0.68, 9.95))
+	# 17. Close-up: Indoor Potted Plant Individual Leaves
+	await _snap(cam, "17_closeup_plant_leaves.png", Vector3(9.10, 1.22, 1.48), Vector3(9.95, 0.96, 0.78))
+	# 18. Close-up: Outdoor Tree Branching & Leaves
+	await _snap(cam, "18_closeup_tree_leaves.png", Vector3(14.5, 2.35, 18.9), Vector3(16.4, 2.65, 15.8))
+	# 19. Close-up: Living Room Media Console & Coffee Table
+	await _snap(cam, "19_closeup_living.png", Vector3(9.15, 1.35, 6.25), Vector3(6.95, 0.65, 5.10))
 
 	# 8. Evening mood Exterior view
 	var env_ctrl := main.get_node_or_null("EnvironmentController")

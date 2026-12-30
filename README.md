@@ -91,5 +91,3 @@ python3 assets_src/build_house_scene.py        # runs 55-check geometric clearan
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --import
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/verify_walkthrough.gd
 ```
-
-See [ASSET_CREDITS.md](ASSET_CREDITS.md) for asset provenance and CC0 licenses.
