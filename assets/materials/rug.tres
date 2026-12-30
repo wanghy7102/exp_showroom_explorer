@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+[ext_resource type="Texture2D" path="res://assets/textures/woven_rug.png" id="1_tex"]
+
+[resource]
+albedo_color = Color(1.000, 0.990, 0.970, 1.000)
+albedo_texture = ExtResource("1_tex")
+uv1_scale = Vector3(0.800, 0.800, 0.800)
+uv1_triplanar = true
+roughness = 0.950

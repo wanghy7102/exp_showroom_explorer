@@ -1,0 +1,75 @@
+extends SceneTree
+
+# Captures player-height rendered screenshots across key Showroom views.
+const OUT_DIR := "/Users/hwang/.gemini/antigravity/brain/2089629a-024f-41c2-895a-c2e42f8906f5/screenshots"
+
+func _init() -> void:
+	call_deferred("_run")
+
+func _wait_frames(n: int) -> void:
+	for _i in range(n):
+		await process_frame
+
+func _snap(cam: Camera3D, filename: String, pos: Vector3, look_at_pt: Vector3) -> void:
+	cam.global_position = pos
+	cam.look_at(look_at_pt, Vector3.UP)
+	await _wait_frames(6)
+	var img := root.get_texture().get_image()
+	if img == null:
+		print("FAILED to grab image for ", filename)
+		return
+	var p := OUT_DIR + "/" + filename
+	var err := img.save_png(p)
+	print("Saved ", filename, " err=", err, " size=", img.get_width(), "x", img.get_height())
+
+func _run() -> void:
+	DirAccess.make_dir_recursive_absolute(OUT_DIR)
+	var packed: PackedScene = load("res://scenes/Main.tscn")
+	var main: Node3D = packed.instantiate()
+	root.add_child(main)
+	await _wait_frames(8)
+
+	# Hide Player HUD crosshair cleanly for architectural shots
+	var hud := main.get_node_or_null("HUD")
+	if hud:
+		hud.visible = false
+	var player := main.get_node_or_null("Player")
+	if player:
+		player.set_physics_process(false)
+		player.set_process_unhandled_input(false)
+
+	var cam := Camera3D.new()
+	cam.fov = 66.0
+	cam.near = 0.05
+	cam.far = 160.0
+	main.add_child(cam)
+	cam.make_current()
+
+	# Open Patio Slider slightly for indoor-outdoor view
+	var house := main.get_node("ShowroomHouse")
+	var patio_d := house.get_node_or_null("Interactive_Doors/Door_PatioSlider")
+	if patio_d:
+		patio_d.set_open_instant(true)
+
+	# 1. Exterior South-West 3/4 street hero view
+	await _snap(cam, "01_exterior_front.png", Vector3(13.5, 2.2, 22.8), Vector3(6.2, 2.3, 10.0))
+	# 2. Foyer looking North into Great Room & Covered Patio
+	await _snap(cam, "02_foyer_to_great_room.png", Vector3(9.6, 1.58, 12.1), Vector3(8.1, 1.45, 2.0))
+	# 3. Great Room & Island Kitchen view
+	await _snap(cam, "03_kitchen_dining.png", Vector3(9.5, 1.58, 3.6), Vector3(3.0, 1.15, 2.0))
+	# 4. Primary Suite bedroom view
+	await _snap(cam, "04_primary_bedroom.png", Vector3(11.1, 1.58, 3.7), Vector3(13.4, 1.0, 2.0))
+	# 5. Primary Bath soaking tub & walk-in shower
+	await _snap(cam, "05_primary_bath.png", Vector3(11.3, 1.58, 5.2), Vector3(13.3, 0.9, 6.6))
+	# 6. Upstairs Flex Loft & Dual Workstation
+	await _snap(cam, "06_upstairs_loft.png", Vector3(6.2, 4.64, 6.2), Vector3(7.9, 4.1, 0.8))
+	# 7. Covered Back Patio looking South into Great Room
+	await _snap(cam, "07_back_patio.png", Vector3(12.2, 1.65, -4.8), Vector3(8.2, 1.5, 1.8))
+
+	# 8. Evening mood Exterior view
+	var env_ctrl := main.get_node_or_null("EnvironmentController")
+	if env_ctrl:
+		env_ctrl.apply_time_of_day(true)
+	await _snap(cam, "08_evening_exterior.png", Vector3(13.5, 2.2, 22.8), Vector3(6.2, 2.3, 10.0))
+
+	quit(0)

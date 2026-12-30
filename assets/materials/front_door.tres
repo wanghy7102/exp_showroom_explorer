@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+[ext_resource type="Texture2D" path="res://assets/textures/cedar_siding.png" id="1_tex"]
+
+[resource]
+albedo_color = Color(0.860, 0.760, 0.670, 1.000)
+albedo_texture = ExtResource("1_tex")
+uv1_scale = Vector3(0.850, 0.850, 0.850)
+uv1_triplanar = true
+roughness = 0.480
