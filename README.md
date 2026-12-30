@@ -83,10 +83,10 @@ Floor 2 (above X = 0.00 .. 10.52 m; East wing is single-storey roof)
 ```
 
 ## Regenerating & Verifying
-Source generators live in `assets_src/` (ignored by Godot via `assets_src/.gdignore`):
+Source generators and editable Blender `.blend` files live in `assets_src/` (ignored by Godot via `assets_src/.gdignore`):
 ```bash
 python3 assets_src/generate_textures.py
-python3 assets_src/generate_models.py
+/Applications/Blender.app/Contents/MacOS/Blender -b --python assets_src/build_blender_assets.py
 python3 assets_src/build_house_scene.py        # runs 55-check geometric clearance audit
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --import
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/verify_walkthrough.gd
