@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactive_door.gd" id="1_scr"]
+[ext_resource type="Material" path="res://assets/materials/door_leaf.tres" id="2_leaf"]
+[ext_resource type="Material" path="res://assets/materials/matte_black.tres" id="3_hw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_leaf"]
+size = Vector3(0.94, 2.10, 0.045)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_leaf"]
+size = Vector3(0.94, 2.10, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pull"]
+size = Vector3(0.03, 0.16, 0.06)
+
+[node name="SlidingDoor" type="Node3D"]
+script = ExtResource("1_scr")
+door_name = "Pocket Door"
+door_type = 1
+slide_offset = Vector3(-0.90, 0, 0)
+
+[node name="Mover" type="AnimatableBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Leaf" type="MeshInstance3D" parent="Mover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 1.05, 0)
+mesh = SubResource("BoxMesh_leaf")
+surface_material_override/0 = ExtResource("2_leaf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 1.05, 0)
+shape = SubResource("BoxShape3D_leaf")
+
+[node name="Pull" type="MeshInstance3D" parent="Mover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 1.02, 0)
+mesh = SubResource("BoxMesh_pull")
+surface_material_override/0 = ExtResource("3_hw")

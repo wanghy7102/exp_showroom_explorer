@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/light_switch.gd" id="1_scr"]
+[ext_resource type="Material" path="res://assets/materials/switch_plate.tres" id="2_plate"]
+[ext_resource type="Material" path="res://assets/materials/matte_black.tres" id="3_dark"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+size = Vector3(0.18, 0.24, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plate"]
+size = Vector3(0.085, 0.125, 0.014)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rocker"]
+size = Vector3(0.036, 0.068, 0.018)
+
+[node name="LightSwitch" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_scr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+shape = SubResource("BoxShape3D_hit")
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+mesh = SubResource("BoxMesh_plate")
+surface_material_override/0 = ExtResource("2_plate")
+
+[node name="Rocker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+mesh = SubResource("BoxMesh_rocker")
+surface_material_override/0 = ExtResource("3_dark")

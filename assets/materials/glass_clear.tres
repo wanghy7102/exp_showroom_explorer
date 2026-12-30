@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.780, 0.880, 0.920, 0.220)
+metallic = 0.100
+roughness = 0.060

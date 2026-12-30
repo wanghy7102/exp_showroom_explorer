@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ShowroomHouse.tscn" id="1_house"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/environment_controller.gd" id="4_env"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.34, 0.56, 0.84, 1)
+sky_horizon_color = Color(0.84, 0.88, 0.92, 1)
+ground_bottom_color = Color(0.28, 0.30, 0.27, 1)
+ground_horizon_color = Color(0.76, 0.78, 0.76, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("Sky_mat")
+
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 2
+ambient_light_color = Color(0.88, 0.90, 0.94, 1)
+ambient_light_energy = 0.36
+tonemap_mode = 2
+tonemap_exposure = 0.90
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 1.25
+glow_enabled = true
+glow_intensity = 0.22
+glow_bloom = 0.10
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.848, -0.354, 0.394, 0, 0.743, 0.669, -0.530, 0.567, -0.630, 0, 18, 0)
+light_color = Color(1, 0.94, 0.85, 1)
+light_energy = 1.32
+shadow_enabled = true
+shadow_bias = 0.04
+directional_shadow_max_distance = 55.0
+
+[node name="EnvironmentController" type="Node" parent="." groups=["environment_controller"]]
+script = ExtResource("4_env")
+world_environment_path = NodePath("../WorldEnvironment")
+sun_light_path = NodePath("../SunLight")
+
+[node name="ShowroomHouse" parent="." instance=ExtResource("1_house")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.05, 16.5)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
