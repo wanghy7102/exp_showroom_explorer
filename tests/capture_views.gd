@@ -58,13 +58,26 @@ func _run() -> void:
 	# 3. Great Room & Island Kitchen view
 	await _snap(cam, "03_kitchen_dining.png", Vector3(9.5, 1.58, 3.6), Vector3(3.0, 1.15, 2.0))
 	# 4. Primary Suite bedroom view
-	await _snap(cam, "04_primary_bedroom.png", Vector3(11.1, 1.58, 3.7), Vector3(13.4, 1.0, 2.0))
+	await _snap(cam, "04_primary_bedroom.png", Vector3(11.1, 1.58, 3.7), Vector3(13.4, 0.8, 2.0))
 	# 5. Primary Bath soaking tub & walk-in shower
-	await _snap(cam, "05_primary_bath.png", Vector3(11.3, 1.58, 5.2), Vector3(13.3, 0.9, 6.6))
+	await _snap(cam, "05_primary_bath.png", Vector3(11.6, 1.58, 5.2), Vector3(13.3, 0.8, 6.6))
 	# 6. Upstairs Flex Loft & Dual Workstation
 	await _snap(cam, "06_upstairs_loft.png", Vector3(6.2, 4.64, 6.2), Vector3(7.9, 4.1, 0.8))
 	# 7. Covered Back Patio looking South into Great Room
 	await _snap(cam, "07_back_patio.png", Vector3(12.2, 1.65, -4.8), Vector3(8.2, 1.5, 1.8))
+
+	# 9. Close-up: Blender Kitchen Sink (hollow basin, grid, faucet, soap dispenser)
+	await _snap(cam, "09_closeup_kitchen_sink.png", Vector3(3.0, 1.52, 1.28), Vector3(3.0, 0.86, 0.45))
+	# 10. Close-up: Kitchen Range & Fridge
+	await _snap(cam, "10_closeup_kitchen_appliances.png", Vector3(2.45, 1.48, 2.55), Vector3(0.48, 0.95, 2.45))
+	# 11. Close-up: Primary Bath Double Vanity Sinks
+	await _snap(cam, "11_closeup_primary_vanity.png", Vector3(11.75, 1.48, 5.55), Vector3(10.72, 0.86, 5.55))
+	# 12. Close-up: Powder Room Sink
+	await _snap(cam, "12_closeup_powder_sink.png", Vector3(13.32, 1.48, 11.45), Vector3(13.32, 0.84, 10.62))
+	# 13. Close-up: Shared Upstairs Full Bath (Alcove Tub/Shower + Double Vanity Sinks)
+	await _snap(cam, "13_closeup_shared_bath.png", Vector3(2.95, 4.68, 5.85), Vector3(1.15, 3.85, 5.05))
+	# 14. Close-up: Mudroom Washer & Dryer
+	await _snap(cam, "14_closeup_laundry.png", Vector3(2.15, 1.38, 5.20), Vector3(0.55, 0.58, 5.18))
 
 	# 8. Evening mood Exterior view
 	var env_ctrl := main.get_node_or_null("EnvironmentController")
